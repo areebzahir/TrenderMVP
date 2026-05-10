@@ -1,0 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Trender Design System - Modern furniture & interior design aesthetic */
+
+@layer base {
+  :root {
+    /* Core brand colors - warm, sophisticated palette */
+    --background: 35 20% 98%;
+    --foreground: 20 14% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 14%;
+
+    /* Primary - warm terracotta/rust tone */
+    --primary: 15 85% 55%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Secondary - sophisticated sage */
+    --secondary: 120 15% 85%;
+    --secondary-foreground: 20 14% 14%;
+
+    /* Muted - soft neutral */
+    --muted: 60 4.8% 95.9%;
+    --muted-foreground: 25 5.3% 44.7%;
+
+    /* Accent - warm coral */
+    --accent: 12 76% 61%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Destructive - muted red */
+    --destructive: 0 62.8% 60.5%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Border - subtle warm gray */
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
+    --ring: 15 85% 55%;
+
+    /* Chart colors */
+    --chart-1: 15 85% 55%;
+    --chart-2: 120 15% 65%;
+    --chart-3: 12 76% 61%;
+    --chart-4: 60 4.8% 75%;
+    --chart-5: 25 5.3% 64.7%;
+
+    /* Radius for modern, rounded design */
+    --radius: 0.75rem;
+
+    /* Gradient definitions */
+    --gradient-primary: linear-gradient(135deg, hsl(15 85% 55%), hsl(12 76% 61%));
+    --gradient-warm: linear-gradient(135deg, hsl(35 20% 98%), hsl(60 4.8% 95.9%));
+    --gradient-hero: linear-gradient(135deg, hsl(15 85% 55%), hsl(12 76% 61%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(60 4.8% 95.9%));
+
+    /* Shadow definitions */
+    --shadow-warm: 0 8px 32px rgba(251, 146, 60, 0.12), 0 4px 16px rgba(251, 146, 60, 0.08);
+    --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-glow: 0 0 20px rgba(251, 146, 60, 0.3), 0 0 40px rgba(251, 146, 60, 0.1);
+
+    /* Transition definitions */
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Primary glow for special effects */
+    --primary-glow: 15 85% 65%;
+
+    /* Sidebar variables */
+    --sidebar-background: 35 20% 98%;
+    --sidebar-foreground: 20 14% 14%;
+    --sidebar-primary: 15 85% 55%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 12 76% 61%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 20 5.9% 90%;
+    --sidebar-ring: 15 85% 55%;
+  }
+
+  .dark {
+    --background: 20 14% 4.1%;
+    --foreground: 0 0% 95%;
+
+    --card: 20 14% 4.1%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 20 14% 4.1%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 15 85% 55%;
+    --primary-foreground: 20 14% 4.1%;
+
+    --secondary: 120 15% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 12 6.5% 15.1%;
+    --muted-foreground: 24 5.4% 63.9%;
+
+    --accent: 12 76% 61%;
+    --accent-foreground: 20 14% 4.1%;
+
+    --destructive: 0 62.8% 60.5%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 12 6.5% 15.1%;
+    --input: 12 6.5% 15.1%;
+    --ring: 15 85% 55%;
+
+    --chart-1: 15 85% 55%;
+    --chart-2: 120 15% 65%;
+    --chart-3: 12 76% 61%;
+    --chart-4: 60 4.8% 35%;
+    --chart-5: 25 5.3% 44.7%;
+
+    /* Dark mode gradient definitions */
+    --gradient-primary: linear-gradient(135deg, hsl(15 85% 55%), hsl(12 76% 61%));
+    --gradient-warm: linear-gradient(135deg, hsl(20 14% 4.1%), hsl(12 6.5% 15.1%));
+    --gradient-hero: linear-gradient(135deg, hsl(15 85% 55%), hsl(12 76% 61%));
+    --gradient-card: linear-gradient(135deg, hsl(20 14% 4.1%), hsl(12 6.5% 15.1%));
+
+    /* Dark mode shadow definitions */
+    --shadow-warm: 0 8px 32px rgba(251, 146, 60, 0.2), 0 4px 16px rgba(251, 146, 60, 0.1);
+    --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.2), 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 20px rgba(251, 146, 60, 0.4), 0 0 40px rgba(251, 146, 60, 0.2);
+
+    /* Dark mode transition definitions */
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Dark mode primary glow */
+    --primary-glow: 15 85% 65%;
+
+    /* Dark mode sidebar variables */
+    --sidebar-background: 20 14% 4.1%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 15 85% 55%;
+    --sidebar-primary-foreground: 20 14% 4.1%;
+    --sidebar-accent: 12 76% 61%;
+    --sidebar-accent-foreground: 20 14% 4.1%;
+    --sidebar-border: 12 6.5% 15.1%;
+    --sidebar-ring: 15 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+  }
+}
+
+/* Enhanced scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Smooth transitions for interactive elements */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glass morphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Elegant shadow utilities */
+.shadow-elegant {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-elegant-hover {
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12), 0 6px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Focus styles for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+}
+
+/* Button hover effects */
+.btn-hover-lift {
+  transition: all 0.2s ease-out;
+}
+
+.btn-hover-lift:hover {
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12), 0 6px 24px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease-out;
+}
+
+.card-hover:hover {
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12), 0 6px 24px rgba(0, 0, 0, 0.06);
+  transform: translateY(-4px);
+}
+
+/* Responsive text sizing */
+.text-responsive-xl {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+.text-responsive-lg {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+}
+
+.text-responsive-md {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+/* Modern input styling */
+.input-modern {
+  @apply rounded-xl border-2 border-border bg-background/50 px-4 py-3 text-sm placeholder:text-muted-foreground focus:border-primary focus:bg-background focus:outline-none transition-all duration-200;
+}
+
+/* Modern button variants */
+.btn-primary-modern {
+  @apply bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl px-6 py-3 font-medium shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105;
+}
+
+.btn-secondary-modern {
+  @apply bg-secondary text-secondary-foreground rounded-xl px-6 py-3 font-medium border border-border hover:bg-secondary/80 transition-all duration-200;
+}
+
+/* Loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, 
+    hsl(var(--muted)) 0%, 
+    hsl(var(--muted-foreground) / 0.1) 50%, 
+    hsl(var(--muted)) 100%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Utility for better mobile touch targets */
+.touch-target {
+  @apply min-h-[44px] min-w-[44px];
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: 0 0% 60%;
+    --input: 0 0% 60%;
+  }
+  
+  .dark {
+    --border: 0 0% 40%;
+    --input: 0 0% 40%;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Spotlight animation */
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+}
+
+.animate-spotlight {
+  animation: spotlight 2s ease 0s 1 forwards;
+}
